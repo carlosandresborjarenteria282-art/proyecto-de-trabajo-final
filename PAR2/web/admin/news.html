@@ -1,0 +1,59 @@
+{% extends 'layout.html' %}
+{% block title %}Gestionar Noticias{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/web/admin.css">{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+    <h3 class="mb-0"><i class="bi bi-newspaper me-2" style="color:var(--primary)"></i>Gestionar Noticias</h3>
+    <a href="/admin/news/new" class="btn btn-success"><i class="bi bi-plus-circle me-2"></i>Nueva Noticia</a>
+  </div>
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+      {% if news|length == 0 %}
+        <div class="text-center py-5">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:80px;height:80px;background:var(--primary-50)">
+            <i class="bi bi-inbox fs-1" style="color:var(--primary)"></i>
+          </div>
+          <p class="text-muted mb-3">No hay noticias registradas.</p>
+          <a href="/admin/news/new" class="btn btn-success">Crear Primera Noticia</a>
+        </div>
+      {% else %}
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th style="width:50px">ID</th>
+                <th>Título</th>
+                <th>Categoría</th>
+                <th>Autor</th>
+                <th>Fecha</th>
+                <th style="width:150px">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for n in news %}
+                <tr>
+                  <td class="text-muted" style="font-size:0.85rem">{{ n.id }}</td>
+                  <td style="font-weight:500">{{ n.title[:70] }}{% if n.title|length > 70 %}...{% endif %}</td>
+                  <td><span class="badge bg-success">{{ n.category_name }}</span></td>
+                  <td>{{ n.author_name }}</td>
+                  <td>{{ n.created_at.strftime('%d/%m/%Y') }}</td>
+                  <td class="admin-actions">
+                    <a href="/news/{{ n.id }}" class="btn btn-sm btn-outline-success" title="Ver" target="_blank"><i class="bi bi-eye"></i></a>
+                    <a href="/admin/news/edit/{{ n.id }}" class="btn btn-sm btn-warning" title="Editar"><i class="bi bi-pencil"></i></a>
+                    <a href="/admin/news/delete/{{ n.id }}" class="btn btn-sm btn-danger" title="Eliminar" onclick="return confirm('¿Eliminar esta noticia?')"><i class="bi bi-trash"></i></a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  <div class="mt-3">
+    <a href="/admin" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-2"></i>Volver al Panel</a>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="/web/admin.js"></script>{% endblock %}

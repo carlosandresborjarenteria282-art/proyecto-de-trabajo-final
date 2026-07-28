@@ -1,0 +1,86 @@
+{% extends 'layout.html' %}
+{% block title %}Mi Panel{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="rounded-4 p-4 text-white" style="background:linear-gradient(135deg,var(--primary),#085A2F,#064663);position:relative;overflow:hidden">
+        <div style="position:absolute;top:-20px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,0.06)"></div>
+        <div style="position:absolute;bottom:-30px;left:30%;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.04)"></div>
+        <div class="d-flex align-items-center gap-3 position-relative">
+          <div class="d-flex align-items-center justify-content-center rounded-circle flex-shrink-0" style="width:56px;height:56px;background:rgba(255,255,255,0.15)">
+            <i class="bi bi-person-circle fs-3"></i>
+          </div>
+          <div>
+            <h4 class="mb-1 text-white">Bienvenido, {{ session.user_name }}</h4>
+            <p class="mb-0 opacity-75" style="font-size:0.9rem">Panel de usuario — explora las noticias y mantente informado</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% if session.role == 'admin' %}
+  <div class="row mb-4">
+    <div class="col-12">
+      <div class="rounded-4 p-4" style="background:linear-gradient(135deg,#FEF2F2,#FFE4E6);border-left:5px solid #DC2626">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width:48px;height:48px;background:#DC2626">
+              <i class="bi bi-shield-lock text-white fs-5"></i>
+            </div>
+            <div>
+              <h5 class="mb-0 fw-bold" style="color:#991B1B">Administrador</h5>
+              <p class="mb-0 small" style="color:#991B1B">Tienes acceso al panel de administración</p>
+            </div>
+          </div>
+          <a href="/admin" class="btn btn-danger px-4"><i class="bi bi-gear me-2"></i>Ir al Panel Admin</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="card text-center border-0 h-100">
+        <div class="card-body py-5">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3" style="width:64px;height:64px;background:var(--primary-50)">
+            <i class="bi bi-newspaper fs-2" style="color:var(--primary)"></i>
+          </div>
+          <h5 class="mb-2">Noticias</h5>
+          <p class="text-muted small mb-0">Explora las últimas noticias publicadas en tu comunidad</p>
+          <hr class="my-3" style="opacity:0.15">
+          <a href="/news" class="btn btn-success w-100">Ir a Noticias</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center border-0 h-100">
+        <div class="card-body py-5">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3" style="width:64px;height:64px;background:var(--accent-light)">
+            <i class="bi bi-search fs-2" style="color:var(--accent)"></i>
+          </div>
+          <h5 class="mb-2">Búsqueda</h5>
+          <p class="text-muted small mb-0">Encuentra noticias por palabra clave o categoría</p>
+          <hr class="my-3" style="opacity:0.15">
+          <a href="/news" class="btn btn-success w-100">Buscar ahora</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center border-0 h-100">
+        <div class="card-body py-5">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3" style="width:64px;height:64px;background:var(--secondary-light)">
+            <i class="bi bi-tags fs-2" style="color:var(--secondary)"></i>
+          </div>
+          <h5 class="mb-2">Categorías</h5>
+          <p class="text-muted small mb-0">Filtra contenido por tus temas de interés</p>
+          <hr class="my-3" style="opacity:0.15">
+          <a href="/news" class="btn btn-success w-100">Explorar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'layout.html' %}
+{% block title %}Noticias{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row mb-4">
+    <div class="col-lg-8 mb-3 mb-lg-0">
+      <h2 class="mb-0" style="font-size:1.6rem"><i class="bi bi-newspaper me-2" style="color:var(--primary)"></i>Noticias</h2>
+    </div>
+    <div class="col-lg-4">
+      <form method="GET" class="d-flex gap-2">
+        <div class="input-group flex-grow-1">
+          <input type="text" name="search" class="form-control" placeholder="Buscar noticias..." value="{{ search }}">
+          {% if category %}<input type="hidden" name="category" value="{{ category }}">{% endif %}
+          <button class="btn btn-success" type="submit"><i class="bi bi-search"></i></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 mb-4 pb-2" style="border-bottom:2px solid var(--border)">
+    <a href="/news" class="btn btn-sm rounded-pill category-pill {{ 'btn-success' if not category else 'btn-outline-success' }}">Todas</a>
+    {% for c in categories %}
+      <a href="/news?category={{ c.id }}{% if search %}&search={{ search }}{% endif %}" class="btn btn-sm rounded-pill category-pill {{ 'btn-success' if category|string == c.id|string else 'btn-outline-success' }}">{{ c.name }}</a>
+    {% endfor %}
+  </div>
+
+  {% if news|length == 0 %}
+    <div class="text-center py-5">
+      <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:80px;height:80px;background:var(--primary-50)">
+        <i class="bi bi-inbox fs-1" style="color:var(--primary)"></i>
+      </div>
+      <h5 class="fw-bold">No se encontraron noticias</h5>
+      <p class="text-muted mb-3">Intenta con otros términos de búsqueda o categoría.</p>
+      <a href="/news" class="btn btn-success">Ver todas las noticias</a>
+    </div>
+  {% endif %}
+
+  <div class="row g-4">
+    {% for n in news %}
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100">
+          <div class="card-body d-flex flex-column">
+            <div class="d-flex justify-content-between align-items-start mb-2">
+              <span class="badge bg-success">{{ n.category_name }}</span>
+              <small class="text-muted" style="font-size:0.8rem;white-space:nowrap;margin-left:8px">
+                <i class="bi bi-calendar3 me-1"></i>{{ n.created_at.strftime('%d/%m/%Y') }}
+              </small>
+            </div>
+            <h5 class="card-title">{{ n.title }}</h5>
+            <p class="card-text flex-grow-1">{{ n.content[:150] }}{% if n.content|length > 150 %}...{% endif %}</p>
+            <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+              <small class="text-muted"><i class="bi bi-person me-1"></i>{{ n.author_name }}</small>
+              <a href="/news/{{ n.id }}" class="btn btn-sm btn-outline-success">
+                Leer más <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

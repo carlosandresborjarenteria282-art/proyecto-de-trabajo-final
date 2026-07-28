@@ -1,0 +1,107 @@
+{% extends 'layout.html' %}
+{% block title %}Registrarse{% endblock %}
+{% block body_class %}login-page{% endblock %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/login/css/login.css">{% endblock %}
+{% block content %}
+<div class="login-hero">
+  <div class="container">
+    <div class="row min-vh-100 align-items-center py-5">
+      <div class="col-lg-6 mb-5 mb-lg-0">
+        <div class="pe-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-4" style="color:rgba(255,255,255,0.6);font-size:0.82rem;letter-spacing:1px;text-transform:uppercase">
+            <i class="bi bi-geo-alt-fill"></i> Chocó, Colombia
+          </div>
+          <h1 class="display-4 fw-bold text-white mb-3" style="line-height:1.15">
+            Únete a tu<br>comunidad digital
+          </h1>
+          <p class="mb-5" style="font-size:1.05rem;color:rgba(255,255,255,0.75);line-height:1.7;max-width:480px">
+            Crea tu cuenta gratuita y recibe información relevante del Chocó: noticias, eventos, convocatorias y más.
+          </p>
+          <div class="d-flex flex-column gap-3">
+            <div class="info-card d-flex align-items-center gap-3">
+              <div class="info-icon blue">
+                <i class="bi bi-bell text-white"></i>
+              </div>
+              <div>
+                <div class="fw-semibold text-white">Alertas en tiempo real</div>
+                <div style="font-size:0.85rem;color:rgba(255,255,255,0.55)">Recibe notificaciones de lo importante</div>
+              </div>
+            </div>
+            <div class="info-card d-flex align-items-center gap-3">
+              <div class="info-icon green">
+                <i class="bi bi-chat-dots text-white"></i>
+              </div>
+              <div>
+                <div class="fw-semibold text-white">Participación ciudadana</div>
+                <div style="font-size:0.85rem;color:rgba(255,255,255,0.55)">Opina y comparte con tu comunidad</div>
+              </div>
+            </div>
+            <div class="info-card d-flex align-items-center gap-3">
+              <div class="info-icon amber">
+                <i class="bi bi-star text-white"></i>
+              </div>
+              <div>
+                <div class="fw-semibold text-white">Contenido exclusivo</div>
+                <div style="font-size:0.85rem;color:rgba(255,255,255,0.55)">Accede a información verificada</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-1">
+        <div class="card bg-white">
+          <div class="card-body p-4 p-lg-5">
+            <div class="text-center mb-4">
+              <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:60px;height:60px;background:var(--primary-50)">
+                <i class="bi bi-person-plus fs-3" style="color:var(--primary)"></i>
+              </div>
+              <h4 class="fw-bold">Crear Cuenta</h4>
+              <p class="text-muted small mb-0">Completa tus datos para registrarte</p>
+            </div>
+            <form method="POST" action="/register" id="registerForm" autocomplete="off">
+              <div class="mb-3">
+                <label class="form-label fw-semibold small">Nombre completo</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-person"></i></span>
+                  <input type="text" name="name" class="form-control" required placeholder="Tu nombre" autocomplete="off">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold small">Correo electrónico</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                  <input type="email" name="email" class="form-control" required placeholder="tu@correo.com" autocomplete="off">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label fw-semibold small">Contraseña</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                  <input type="password" name="password" class="form-control" required placeholder="Mínimo 6 caracteres" minlength="6" autocomplete="new-password">
+                </div>
+              </div>
+              <div class="mb-4">
+                <label class="form-label fw-semibold small">Confirmar contraseña</label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                  <input type="password" name="confirm" class="form-control" required placeholder="Repite la contraseña" minlength="6" autocomplete="new-password">
+                </div>
+              </div>
+              <button type="submit" class="btn btn-success w-100 btn-lg mb-3">
+                <i class="bi bi-person-plus me-2"></i>Registrarse
+              </button>
+              <p class="text-center mb-0">
+                <span class="text-muted small">¿Ya tienes cuenta?</span>
+                <a href="/login" class="fw-semibold small" style="color:var(--primary)">Inicia sesión</a>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="/login/login.js"></script>{% endblock %}

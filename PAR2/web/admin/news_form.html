@@ -1,0 +1,45 @@
+{% extends 'layout.html' %}
+{% block title %}{{ 'Editar Noticia' if item else 'Nueva Noticia' }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/web/admin.css">{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      <h3 class="mb-4">
+        <i class="bi {{ 'bi-pencil-square' if item else 'bi-plus-circle' }} me-2" style="color:var(--primary)"></i>
+        {{ 'Editar Noticia' if item else 'Nueva Noticia' }}
+      </h3>
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-lg-5">
+          <form method="POST" action="{{ '/admin/news/edit/' ~ item.id if item else '/admin/news/new' }}" id="newsForm">
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Título de la noticia</label>
+              <input type="text" name="title" class="form-control form-control-lg" required value="{{ item.title if item else '' }}" placeholder="Ej: Nueva jornada de vacunación en Quibdó">
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Categoría</label>
+              <select name="category_id" class="form-select">
+                <option value="">Sin categoría</option>
+                {% for c in categories %}
+                  <option value="{{ c.id }}" {{ 'selected' if item and item.category_id == c.id }}>{{ c.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-semibold">Contenido</label>
+              <textarea name="content" class="form-control" rows="14" required placeholder="Escribe el contenido completo de la noticia aquí...">{{ item.content if item else '' }}</textarea>
+            </div>
+            <div class="d-flex gap-3">
+              <button type="submit" class="btn btn-success px-4">
+                <i class="bi {{ 'bi-save' if item else 'bi-plus-circle' }} me-2"></i>{{ 'Guardar Cambios' if item else 'Publicar Noticia' }}
+              </button>
+              <a href="/admin/news" class="btn btn-outline-secondary px-4"><i class="bi bi-x-circle me-2"></i>Cancelar</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="/web/admin.js"></script>{% endblock %}

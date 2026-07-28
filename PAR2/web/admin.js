@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',function(){var a=document.querySelectorAll('a[onclick*="confirm"]');a.forEach(function(b){b.addEventListener('click',function(c){if(!confirm(this.getAttribute('data-confirm')||'¿Estás seguro?'))c.preventDefault()})})});

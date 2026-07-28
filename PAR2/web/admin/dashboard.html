@@ -1,0 +1,88 @@
+{% extends 'layout.html' %}
+{% block title %}Panel Admin{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/web/admin.css">{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+    <div>
+      <h3 class="mb-1"><i class="bi bi-shield-lock me-2" style="color:var(--primary)"></i>Panel de Administración</h3>
+      <small class="text-muted">Bienvenido, {{ session.user_name }}</small>
+    </div>
+    <a href="/" class="btn btn-sm btn-outline-success"><i class="bi bi-house me-2"></i>Ver Sitio</a>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-4">
+      <div class="stat-card" style="background:linear-gradient(135deg,var(--primary),#0A562F)">
+        <i class="bi bi-newspaper fs-1 opacity-25" style="position:absolute;bottom:10px;right:10px"></i>
+        <div class="stat-number">{{ stats.news }}</div>
+        <div class="stat-label">Noticias publicadas</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card" style="background:linear-gradient(135deg,var(--secondary),#064663)">
+        <i class="bi bi-people fs-1 opacity-25" style="position:absolute;bottom:10px;right:10px"></i>
+        <div class="stat-number">{{ stats.users }}</div>
+        <div class="stat-label">Usuarios registrados</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="stat-card" style="background:linear-gradient(135deg,#0891B2,#065666)">
+        <i class="bi bi-tags fs-1 opacity-25" style="position:absolute;bottom:10px;right:10px"></i>
+        <div class="stat-number">{{ stats.categories }}</div>
+        <div class="stat-label">Categorías</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="d-flex flex-wrap gap-2 mb-4">
+    <a href="/admin/news" class="btn btn-success"><i class="bi bi-list me-2"></i>Gestionar Noticias</a>
+    <a href="/admin/news/new" class="btn btn-outline-success"><i class="bi bi-plus-circle me-2"></i>Nueva Noticia</a>
+    <a href="/admin/users" class="btn btn-outline-primary"><i class="bi bi-people me-2"></i>Usuarios</a>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-header bg-white py-3" style="border-bottom:2px solid var(--border)">
+      <h5 class="mb-0"><i class="bi bi-clock-history me-2" style="color:var(--primary)"></i>Noticias Recientes</h5>
+    </div>
+    <div class="card-body p-0">
+      {% if recent_news|length == 0 %}
+        <div class="text-center py-5">
+          <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width:72px;height:72px;background:var(--primary-50)">
+            <i class="bi bi-newspaper fs-2" style="color:var(--primary)"></i>
+          </div>
+          <p class="text-muted mb-3">No hay noticias publicadas aún.</p>
+          <a href="/admin/news/new" class="btn btn-success">Publicar primera noticia</a>
+        </div>
+      {% else %}
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Categoría</th>
+                <th>Fecha</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for n in recent_news %}
+                <tr>
+                  <td style="font-weight:500">{{ n.title[:60] }}{% if n.title|length > 60 %}...{% endif %}</td>
+                  <td><span class="badge bg-success">{{ n.category_name }}</span></td>
+                  <td>{{ n.created_at.strftime('%d/%m/%Y') }}</td>
+                  <td class="admin-actions">
+                    <a href="/admin/news/edit/{{ n.id }}" class="btn btn-sm btn-warning" title="Editar"><i class="bi bi-pencil"></i></a>
+                    <a href="/admin/news/delete/{{ n.id }}" class="btn btn-sm btn-danger" title="Eliminar" onclick="return confirm('¿Eliminar esta noticia?')"><i class="bi bi-trash"></i></a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="/web/admin.js"></script>{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'layout.html' %}
+{% block title %}Usuarios{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="/web/admin.css">{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <h3 class="mb-0"><i class="bi bi-people me-2" style="color:var(--primary)"></i>Usuarios Registrados</h3>
+  </div>
+  <div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th style="width:50px">ID</th>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Rol</th>
+              <th>Registro</th>
+              <th style="width:80px">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for u in users %}
+              <tr>
+                <td class="text-muted" style="font-size:0.85rem">{{ u.id }}</td>
+                <td style="font-weight:500">{{ u.name }}</td>
+                <td>{{ u.email }}</td>
+                <td>
+                  {% if u.role=='admin' %}
+                    <span class="badge" style="background:#DC2626"><i class="bi bi-shield-lock me-1"></i>Admin</span>
+                  {% else %}
+                    <span class="badge bg-secondary"><i class="bi bi-person me-1"></i>Usuario</span>
+                  {% endif %}
+                </td>
+                <td>{{ u.created_at.strftime('%d/%m/%Y') }}</td>
+                <td class="admin-actions">
+                  {% if u.role!='admin' %}
+                    <a href="/admin/users/delete/{{ u.id }}" class="btn btn-sm btn-danger" title="Eliminar" onclick="return confirm('¿Eliminar este usuario?')"><i class="bi bi-trash"></i></a>
+                  {% else %}
+                    <span class="text-muted">—</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="mt-3">
+    <a href="/admin" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-2"></i>Volver al Panel</a>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="/web/admin.js"></script>{% endblock %}

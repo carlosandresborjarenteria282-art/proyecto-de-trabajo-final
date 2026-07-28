@@ -1,0 +1,9 @@
+.table td:last-child,
+.table th:last-child {
+  text-align: center;
+  white-space: nowrap;
+}
+.admin-actions .btn {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.8rem;
+}
